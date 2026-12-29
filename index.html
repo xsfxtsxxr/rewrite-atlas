@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>重写地图 RewriteAtlas · 开源替代软件导航</title>
+<meta name="description" content="把正在被 Rust 和其他语言重写的软件，整理成一张可以查的地图：92 个开源免费的替代方案，按类别、语言、平台清晰整理。">
+<meta name="theme-color" content="#f4f2f8" id="metaTheme">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23660874'/%3E%3Cpath d='M8 16h13M17 11l5 5-5 5' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='16' r='2.3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#catalog">跳到目录</a>
+
+<!-- ============ SVG 图标库 ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16"/></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9.5l3 2.8-3 2.8M12.5 15H17"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M4 9h14l-3.5-3.5M20 15H6l3.5 3.5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h6M10 16h6"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4.2-1L19.5 7.7l-3.2-3.2L5 15.8zM14 6.8l3.2 3.2"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.4"/><path d="M21 16l-5-5-6 6-2-2-4 4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 015.5 5H9l2 2h7.5A2.5 2.5 0 0121 9.5v8A2.5 2.5 0 0118.5 20h-13A2.5 2.5 0 013 17.5z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.2-4.4-7.2-10A4.2 4.2 0 0112 7.4 4.2 4.2 0 0119.2 10c0 5.6-7.2 10-7.2 10z"/></symbol>
+    <symbol id="i-cmd" viewBox="0 0 24 24"><path d="M5 7l4.5 5L5 17M12.5 17H19"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.2l-5.4 2.9 1-6.1L3.2 9.7l6.1-.9z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.2 8.2 0 019.5 4 8.5 8.5 0 1020 14.5z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-repo" viewBox="0 0 24 24"><path d="M5 4.5h11a3 3 0 013 3V20H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.5 13.5a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M13.5 10.5a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 顶栏 ============ -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#" id="brandHome" aria-label="重写地图 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8"/><path d="M8 16h13M17 11l5 5-5 5"/><circle cx="8" cy="16" r="2.2"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>重写地图</strong>
+        <em>REWRITE ATLAS</em>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <button class="topnav-link" data-goto="grid">目录</button>
+      <button class="topnav-link" data-goto="table">关系表</button>
+      <button class="topnav-link" data-goto="about">关于</button>
+    </nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ic ic-sun"><use href="#i-sun"/></svg>
+        <svg class="ic ic-moon"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ Hero ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker">
+          <span class="pulse-dot"></span>
+          开源免费 · 逐一核对仓库与许可证
+        </p>
+        <h1 class="hero-title">
+          旧软件，<br><span class="hl">新写法<svg class="hl-arrow" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 30C34 8 84 6 112 20M112 20l-14-9M112 20l-15 8"/></svg></span>。
+        </h1>
+        <p class="hero-sub">
+          越来越多你每天在用的软件，正被 Rust、Go、Zig、Swift 们重写一遍：更小、更快、更干净，而且开源。
+          这里把「谁替代谁」整理成一张能查、能筛、能收藏的地图。
+        </p>
+        <div class="hero-search" role="search">
+          <svg class="ic search-ic"><use href="#i-search"/></svg>
+          <input id="heroSearch" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="搜软件：WPS、DataGrip、VS Code、Raycast、iTerm2 …" aria-label="搜索替代方案">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+        <div class="hero-quick" id="heroQuick" aria-label="热门搜索"></div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="ticker-wrap">
+          <div class="ticker-caption">
+            <span>你正在用的</span><span>正在替代它的</span>
+          </div>
+          <div class="ticker">
+            <div class="ticker-col" id="tickFrom"><div class="ticker-track"></div></div>
+            <div class="ticker-mid"><svg class="ic"><use href="#i-arrow"/></svg></div>
+            <div class="ticker-col" id="tickTo"><div class="ticker-track"></div></div>
+          </div>
+          <div class="ticker-fade ticker-fade-top"></div>
+          <div class="ticker-fade ticker-fade-bot"></div>
+        </div>
+        <p class="hero-visual-note">悬停暂停 · 数据来自目录里的真实替代关系</p>
+      </div>
+    </div>
+
+    <div class="stats" id="stats" aria-label="数据概览"></div>
+  </section>
+
+  <!-- ============ 视图切换 ============ -->
+  <div class="viewbar" id="viewbar">
+    <div class="viewbar-inner" role="tablist" aria-label="视图切换">
+      <button class="tab is-active" role="tab" aria-selected="true" data-view="grid" id="tab-grid">
+        <svg class="ic"><use href="#i-filter"/></svg>替代目录<span class="tab-count" id="countGrid">0</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-view="table" id="tab-table">
+        <svg class="ic"><use href="#i-plug"/></svg>替代关系表
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-view="about" id="tab-about">
+        <svg class="ic"><use href="#i-info"/></svg>关于
+      </button>
+      <button class="tab tab-lucky" id="luckyBtn" type="button" title="随机打开一个替代方案">
+        <svg class="ic"><use href="#i-dice"/></svg>手气不错
+      </button>
+    </div>
+  </div>
+
+  <div class="page">
+    <!-- ============ 视图 1：目录 ============ -->
+    <section class="view" id="view-grid" role="tabpanel" aria-labelledby="tab-grid">
+      <div class="filters" id="filters">
+        <div class="chip-row" id="catChips" role="group" aria-label="按类别筛选"></div>
+        <div class="filter-row">
+          <label class="mini-search">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input id="filterSearch" type="search" autocomplete="off" placeholder="筛选已选条件…" aria-label="在当前结果中搜索">
+          </label>
+          <label class="select">
+            <span>语言</span>
+            <select id="selLang" aria-label="按语言筛选"></select>
+          </label>
+          <label class="select">
+            <span>平台</span>
+            <select id="selPlatform" aria-label="按平台筛选"></select>
+          </label>
+          <label class="select">
+            <span>排序</span>
+            <select id="selSort" aria-label="排序方式">
+              <option value="stars">Star 最多</option>
+              <option value="name">按名称</option>
+            </select>
+          </label>
+          <button class="toggle" id="tgFav" type="button" aria-pressed="false">
+            <svg class="ic"><use href="#i-star"/></svg>我的清单<span class="toggle-count" id="favCount">0</span>
+          </button>
+          <button class="btn-ghost" id="clearFilters" type="button">清除筛选</button>
+        </div>
+        <div class="result-line">
+          <p id="resultSummary" aria-live="polite"></p>
+          <button class="btn-soft" id="exportBtn" type="button" hidden>
+            <svg class="ic"><use href="#i-download"/></svg>导出我的替换清单 (.md)
+          </button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="cardGrid"></div>
+      <div class="empty" id="emptyState" hidden>
+        <div class="empty-mark">→?</div>
+        <h3>没有找到匹配的方案</h3>
+        <p>换个关键词试试，或者点「清除全部筛选」重新开始。也欢迎直接改 <code>assets/js/data.js</code> 补充新项目。</p>
+        <button class="btn-primary" id="emptyReset" type="button">清除全部筛选</button>
+      </div>
+    </section>
+
+    <!-- ============ 视图 2：关系表 ============ -->
+    <section class="view" id="view-table" role="tabpanel" aria-labelledby="tab-table" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">REPLACEMENT INDEX</p>
+          <h2>一张表看完「谁替代了谁」</h2>
+          <p class="section-sub">按被替代的软件检索，点击任意一行查看详情。Star 数为 2026-12-29 快照。</p>
+        </div>
+        <label class="mini-search table-search">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input id="tableSearch" type="search" autocomplete="off" placeholder="筛选关系表…" aria-label="筛选关系表">
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table class="rel-table" id="relTable">
+          <thead>
+            <tr>
+              <th scope="col">被替代的软件</th>
+              <th scope="col">开源 / 新替代</th>
+              <th scope="col">语言</th>
+              <th scope="col">许可</th>
+              <th scope="col" class="num">Stars</th>
+            </tr>
+          </thead>
+          <tbody id="relBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 视图 3：关于 ============ -->
+    <section class="view" id="view-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">ABOUT THIS ATLAS</p>
+          <h2>这张地图是怎么来的</h2>
+          <p class="section-sub">一个纯静态、零依赖、可以离线打开的小站。所有内容都在 <code>assets/js/data.js</code> 里，欢迎直接改。</p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-card">
+          <span class="about-num">01</span>
+          <h3>为什么做这张地图</h3>
+          <p>越来越多每天在用的软件，正被 Rust、Go、Zig、Swift 们重写一遍：更小、更快、更干净，而且开源。但信息散落在各个仓库、报道和口口相传里——于是我们把「谁替代了谁」整理成一张能查、能筛、能收藏的地图。</p>
+        </article>
+        <article class="about-card">
+          <span class="about-num">02</span>
+          <h3>逐个核对，才敢收进来</h3>
+          <p>每个条目都逐项核对：找 GitHub 仓库或官网、确认它替代的是谁、用什么语言写、什么许可证、支持哪些平台。<strong>只有源码完整公开、可以免费使用的项目才会收进目录</strong>；闭源、只有试用版、或核心组件不公开的产品一律不收。</p>
+        </article>
+        <article class="about-card">
+          <span class="about-num">03</span>
+          <h3>从命令行到日常工具</h3>
+          <p>既有 ripgrep、fd、bat、uv、Ruff、Zed 这些开发者天天用的 Rust 重写，也有 Immich、Jellyfin、Stirling-PDF、Penpot、Excalidraw、RustDesk、Syncthing 这些自托管替代，还有 GIMP、Krita、Graphite、Upscayl 等 Photoshop 平替，Freeplane、Markmap、Drawnix 等思维导图工具，以及 WPS、DataGrip、Raycast、Lightroom、鼠须管等日常工具——覆盖 14 个场景、92 个方案，可以一起筛选、一起导出。</p>
+        </article>
+        <article class="about-card">
+          <span class="about-num">04</span>
+          <h3>怎么用这张地图</h3>
+          <p><strong>按被替代的软件搜</strong>：输入 WPS、DataGrip、iTerm2、VS Code、Clash Verge。 <strong>按语言筛</strong>：只看 Rust 重写。 <strong>看关系表</strong>：一张表对照语言、许可与 Star。 <strong>收藏与导出</strong>：点卡片右上角的星标，把「我的替换清单」导出成 Markdown，照着一个个换。</p>
+        </article>
+        <article class="about-card">
+          <span class="about-num">05</span>
+          <h3>数据口径与局限</h3>
+          <p>目录只收录开源免费项目，许可协议以各仓库的 LICENSE 为准，Star 数是 2026-12-29 通过 GitHub 仓库页取得的快照，会随时间变化。很多项目非常年轻（Winc、Arke、OpenIDEA、青简都只有一两个月大），早期版本的稳定性、数据兼容性务必自己实测后再迁移；开源许可也各有条款，商用前请先读一遍许可证。</p>
+        </article>
+        <article class="about-card">
+          <span class="about-num">06</span>
+          <h3>如何补充</h3>
+          <p>打开 <code>assets/js/data.js</code>，照着任意一个条目的字段格式往 <code>projects</code> 数组里加一项；<code>scripts/check-data.js</code> 可以帮你校验数据是否完整、是否符合只收开源免费项目的原则。站点没有构建步骤，刷新页面即可看到效果。</p>
+        </article>
+      </div>
+
+      <div class="dist-charts">
+        <div class="dist-card">
+          <h3>目录里的语言分布</h3>
+          <p class="dist-sub">按主语言统计项目数 · 共 <span id="distTotal">0</span> 个条目</p>
+          <div class="bars" id="langBars"></div>
+        </div>
+        <div class="dist-card">
+          <h3>类别分布</h3>
+          <p class="dist-sub">每个类别下的替代方案数量</p>
+          <div class="bars" id="catBars"></div>
+        </div>
+      </div>
+
+      <div class="credits">
+        <h3>致谢与说明</h3>
+        <ul>
+          <li>项目信息：各项目 GitHub 仓库 README / 官网 / 许可证文件，以及 2026-12 的公开报道；Star 数来自 GitHub 仓库页快照。</li>
+          <li>本站点：单页静态 HTML + CSS + 原生 JavaScript，无框架、无构建、无外部字体与追踪脚本，可直接双击 <code>index.html</code> 离线打开。</li>
+        </ul>
+        <p class="credits-note">发现条目信息有误、链接失效或想补充新项目？直接修改 <code>assets/js/data.js</code> 即可，欢迎一起把这张地图养大。</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark small" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8"/><path d="M8 16h13M17 11l5 5-5 5"/><circle cx="8" cy="16" r="2.2"/></svg>
+      </span>
+      <div>
+        <strong>重写地图 RewriteAtlas</strong>
+        <p>旧软件，新写法。只收录开源免费的替代方案 · 数据快照 2026-12-29</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <button type="button" data-goto="grid">替代目录</button>
+      <button type="button" data-goto="table">替代关系表</button>
+      <button type="button" data-goto="about">关于本站</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ 详情抽屉 ============ -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-inner">
+    <header class="drawer-top">
+      <span class="drawer-kicker" id="drawerKicker"></span>
+      <button class="icon-btn drawer-close" id="drawerClose" type="button" aria-label="关闭详情">
+        <svg class="ic"><use href="#i-x"/></svg>
+      </button>
+    </header>
+    <div class="drawer-body" id="drawerBody"></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

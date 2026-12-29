@@ -71,7 +71,7 @@ if (!projects.length) err('projects 为空');
 const seenIds = new Set();
 const seenRepos = new Map();
 const OPEN_VALUES = ['open'];
-const LANG_KEYS = ['Rust', 'Go', 'Zig', 'Swift', 'TypeScript', 'JavaScript', 'C#', 'C++', 'Java', 'Python', 'Dart', 'Clojure', 'C', 'GDScript', 'Vala'];
+const LANG_KEYS = ['Rust', 'Go', 'Zig', 'Swift', 'TypeScript', 'JavaScript', 'C#', 'C++', 'Java', 'Python', 'Dart', 'Clojure', 'C', 'GDScript', 'Vala', 'Pascal'];
 
 projects.forEach((p, i) => {
   const at = `projects[${i}]${p && p.id ? `（${p.id}）` : ''}`;

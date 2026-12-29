@@ -2,11 +2,11 @@
 
 > 旧软件，新写法。把「谁替代了谁」整理成一张能查、能筛、能收藏的地图——只收开源、免费的替代方案。
 
-一个零依赖、可离线打开的静态小站：收录 92 个用 Rust / Go / Zig / Swift 等语言重写经典软件的开源项目，以及对 WPS、DataGrip、Raycast、Lightroom、Photoshop、Xmind、鼠须管等日常工具的免费替代。
+一个零依赖、可离线打开的静态小站：收录 99 个用 Rust / Go / Zig / Swift 等语言重写经典软件的开源项目，以及对 WPS、DataGrip、Raycast、Lightroom、Photoshop、Xmind、WinSCP、鼠须管等日常工具的免费替代。
 
 ## 网站里有什么
 
-- **替代目录**：卡片视图，92 个方案。按类别、编程语言、支持平台筛选，多关键词搜索（AND 匹配），按 Star 数 / 名称排序。
+- **替代目录**：卡片视图，99 个方案。按类别、编程语言、支持平台筛选，多关键词搜索（AND 匹配），按 Star 数 / 名称排序。
 - **替代关系表**：一张表看完「被替代的软件 → 开源替代 → 语言 / 许可 / Stars」，支持表内搜索，点行看详情。
 - **关于**：收录原则、数据口径、已知局限与补充方法，以及按语言 / 类别统计的分布图。
 - **详情抽屉**：点任意卡片或表格行，右侧滑出详情（替谁、亮点、协议、平台、Star 快照、相关推荐、GitHub / 官网入口）。
@@ -38,9 +38,9 @@ python -m http.server 8080
 
 | 项目 | 数量 |
 | --- | --- |
-| 开源免费的替代方案 | 92（全部为 `open`） |
-| 编程语言 | 15 种（Rust 41、TypeScript 12、C++ 8、Swift 7、Go 5、Python 4、C# 3、Dart 2、JavaScript 2、Clojure 2、Java 2、Zig 1、C 1、GDScript 1、Vala 1） |
-| 类别 | 14 个（办公文档 16、命令行与底座 13、文件与系统 10、终端与远程 10、设计创意 10、图像影音 7、API 与网络 6、IDE 与编辑器 5、AI 与自动化 4…） |
+| 开源免费的替代方案 | 99（全部为 `open`） |
+| 编程语言 | 16 种（Rust 42、TypeScript 13、C++ 9、Swift 7、Go 6、Python 4、Java 4、C# 3、Dart 2、JavaScript 2、Clojure 2、Zig 1、C 1、GDScript 1、Vala 1、Pascal 1） |
+| 类别 | 14 个（办公文档 16、文件与系统 14、命令行与底座 14、终端与远程 12、设计创意 10、图像影音 7、API 与网络 6、IDE 与编辑器 5、AI 与自动化 4、密码与同步 4…） |
 
 Star 数是 **2026-12-29** 通过 GitHub 仓库页取得的快照，只用来反映社区热度，会过期。
 
@@ -72,7 +72,7 @@ rewrite-atlas/
   cat: 'dev',                 // 必须是 categories 里的 id
   repl: ['VS Code'],          // 它替代的软件（可多个）
   lang: 'Rust',               // 语言 / 技术栈描述
-  langKey: 'Rust',            // 主语言，用于配色：Rust / Go / Zig / Swift / TypeScript / JavaScript / C# / C++ / Java / Python / Dart / Clojure / C / GDScript / Vala
+  langKey: 'Rust',            // 主语言，用于配色：Rust / Go / Zig / Swift / TypeScript / JavaScript / C# / C++ / Java / Python / Dart / Clojure / C / GDScript / Vala / Pascal
   license: 'MIT',             // 开源许可证，写 SPDX 名
   open: 'open',               // 固定填 open；校验脚本会拒绝其他值
   stars: 1234,                // GitHub Star 快照，没有就填 0

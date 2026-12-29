@@ -17,7 +17,7 @@
     'Rust': '#d9612f', 'Go': '#12a5c4', 'Zig': '#e8a020', 'Swift': '#f05138',
     'TypeScript': '#3b82c4', 'JavaScript': '#d7a52b', 'C#': '#8b5cc7', 'C++': '#4f7fd6',
     'Java': '#d9822b', 'Python': '#4b8bbe', 'Dart': '#12b3c6', 'Clojure': '#5a7bd8',
-    'C': '#6a7f96', 'GDScript': '#3f8fb8', 'Vala': '#5f8d7a'
+    'C': '#6a7f96', 'GDScript': '#3f8fb8', 'Vala': '#5f8d7a', 'Pascal': '#7f8f3a'
   };
   var PLATFORM_ORDER = ['mac', 'win', 'linux', 'web', 'ios', 'android'];
   var FAV_KEY = 'rewrite-atlas:favs';
@@ -101,7 +101,7 @@
   function renderHeroQuick() {
     var el = $('#heroQuick');
     if (!el) return;
-    var terms = ['WPS', 'DataGrip', 'VS Code', 'Raycast', 'iTerm2', 'Lightroom', 'Clash Verge', '鼠须管', 'CleanShot X', 'Docker Desktop', 'Photoshop', 'Xmind', 'Notion'];
+    var terms = ['WPS', 'DataGrip', 'VS Code', 'Raycast', 'iTerm2', 'Lightroom', 'Clash Verge', '鼠须管', 'CleanShot X', 'Docker Desktop', 'Photoshop', 'Xmind', 'WinSCP', 'Notion'];
     el.innerHTML = '<span class="qlabel">试试搜</span>' + terms.map(function (t) {
       return '<button class="quick-chip" type="button" data-q="' + esc(t) + '">' + esc(t) + '</button>';
     }).join('');
@@ -117,7 +117,7 @@
   function initTicker() {
     var pairs = [
       ['wordcraft', 'WPS 文字'], ['dbx', 'DataGrip'], ['winc', 'Zed'], ['ghostty', 'iTerm2'],
-      ['gimp', 'Photoshop'], ['krita', 'Photoshop'], ['freeplane', 'Xmind'],
+      ['gimp', 'Photoshop'], ['krita', 'Photoshop'], ['freeplane', 'Xmind'], ['tabby', 'WinSCP'],
       ['rapidraw', 'Lightroom'], ['immich', 'Google Photos'], ['qingjian', '鼠须管'], ['openidea', 'IntelliJ IDEA'],
       ['cantabox', 'Clash Verge'], ['macshot', 'CleanShot X'], ['arke', '资源管理器'], ['tinycast', 'Raycast']
     ];
